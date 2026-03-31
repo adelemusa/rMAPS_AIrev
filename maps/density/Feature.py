@@ -134,22 +134,33 @@ class Skipped_exon(Feature):
                 [chrom, se_start, se_end, "0", "0", strand]
             )
         elif self.source == "rmats":
-            parts = self.annotation.split("\t")
-            if len(parts) < 20:
-                print(f"Warning: insufficient columns in line: {len(parts)}")
-                return 1
+            parts = self.annotation.split("\t")[:23]
 
-            id = parts[0]
-            GeneID = parts[1]
-            geneSymbol = parts[2]
-            chrom = parts[3]
-            strand = parts[4]
-            exonStart_0base = parts[5]
-            exonEnd = parts[6]
-            upstreamES = parts[7]
-            upstreamEE = parts[8]
-            downstreamES = parts[9]
-            downstreamEE = parts[10]
+            (
+                id,
+                GeneID,
+                geneSymbol,
+                chrom,
+                strand,
+                exonStart_0base,
+                exonEnd,
+                upstreamES,
+                upstreamEE,
+                downstreamES,
+                downstreamEE,
+                ID1,
+                IJC_SAMPLE_1,
+                SJC_SAMPLE_1,
+                IJC_SAMPLE_2,
+                SJC_SAMPLE_2,
+                IncFormLen,
+                SkipFormLen,
+                PValue,
+                FDR,
+                IncLevel1,
+                IncLevel2,
+                IncLevelDifference,
+            ) = parts
 
             se = bt.create_interval_from_list(
                 [chrom, exonStart_0base, exonEnd, "0", "0", strand]
@@ -319,6 +330,8 @@ class Alt_5p_splice_site(Feature):
                 [chrom, int(start) - 1, end, "0", "0", strand]
             )
         elif self.source == "rmats":
+            parts = self.annotation.split("\t")[:23]
+
             (
                 ID,
                 GeneID,
@@ -343,7 +356,7 @@ class Alt_5p_splice_site(Feature):
                 IncLevel1,
                 IncLevel2,
                 IncLevelDifference,
-            ) = self.annotation.split("\t")
+            ) = parts
 
             downstream = bt.create_interval_from_list(
                 [chrom, flankingES, flankingEE, "0", "0", strand]
@@ -426,22 +439,33 @@ class Alt_3p_splice_site(Feature):
                     [chrom, int(end) - 1, start1, "0", "0", strand]
                 )
         elif self.source == "rmats":
-            parts = self.annotation.split("\t")
-            if len(parts) < 11:
-                print(f"Warning: insufficient columns in line: {len(parts)}")
-                return 1
+            parts = self.annotation.split("\t")[:23]
 
-            id = parts[0]
-            GeneID = parts[1]
-            geneSymbol = parts[2]
-            chrom = parts[3]
-            strand = parts[4]
-            longExonStart_0base = parts[5]
-            longExonEnd = parts[6]
-            shortES = parts[7]
-            shortEE = parts[8]
-            flankingES = parts[9]
-            flankingEE = parts[10]
+            (
+                ID,
+                GeneID,
+                geneSymbol,
+                chrom,
+                strand,
+                longExonStart_0base,
+                longExonEnd,
+                shortES,
+                shortEE,
+                flankingES,
+                flankingEE,
+                ID1,
+                IJC_SAMPLE_1,
+                SJC_SAMPLE_1,
+                IJC_SAMPLE_2,
+                SJC_SAMPLE_2,
+                IncFormLen,
+                SkipFormLen,
+                PValue,
+                FDR,
+                IncLevel1,
+                IncLevel2,
+                IncLevelDifference,
+            ) = parts
 
             upstream = bt.create_interval_from_list(
                 [chrom, flankingES, flankingEE, "0", "0", strand]
@@ -535,22 +559,34 @@ class Retained_intron(Feature):
                 print("strand not correct")
                 return -1
         elif self.source == "rmats":
-            parts = self.annotation.split("\t")
-            if len(parts) < 11:
-                print(f"Warning: insufficient columns in line: {len(parts)}")
-                return 1
+            parts = self.annotation.split("\t")[:23]
 
-            id = parts[0]
-            GeneID = parts[1]
-            geneSymbol = parts[2]
-            chrom = parts[3]
-            strand = parts[4]
-            riExonStart_0base = parts[5]
-            riExonEnd = parts[6]
-            upstreamES = parts[7]
-            upstreamEE = parts[8]
-            downstreamES = parts[9]
-            downstreamEE = parts[10]
+            (
+                ID,
+                GeneID,
+                geneSymbol,
+                chrom,
+                strand,
+                riExonStart_0base,
+                riExonEnd,
+                upstreamES,
+                upstreamEE,
+                downstreamES,
+                downstreamEE,
+                ID1,
+                IJC_SAMPLE_1,
+                SJC_SAMPLE_1,
+                IJC_SAMPLE_2,
+                SJC_SAMPLE_2,
+                IncFormLen,
+                SkipFormLen,
+                PValue,
+                FDR,
+                IncLevel1,
+                IncLevel2,
+                IncLevelDifference,
+            ) = parts
+
             if strand == "+":
                 upstream = bt.create_interval_from_list(
                     [chrom, upstreamES, upstreamEE, "0", "0", strand]
@@ -647,24 +683,35 @@ class Mutually_exclusive_exon(Feature):
             1stExon describes the upstream mutually exclusive exon
             2ndExon describes the downstream mutually excluxive exon
             """
-            parts = self.annotation.split("\t")
-            if len(parts) < 11:
-                print(f"Warning: insufficient columns in line: {len(parts)}")
-                return 1
+            parts = self.annotation.split("\t")[:25]
 
-            id = parts[0]
-            GeneID = parts[1]
-            geneSymbol = parts[2]
-            chrom = parts[3]
-            strand = parts[4]
-            firstExonStart_0base = parts[5]
-            firstExonEnd = parts[6]
-            secondExonStart_0base = parts[7]
-            secondExonEnd = parts[8]
-            upstreamES = parts[9]
-            upstreamEE = parts[10]
-            downstreamES = parts[11]
-            downstreamEE = parts[12]
+            (
+                ID,
+                GeneID,
+                geneSymbol,
+                chrom,
+                strand,
+                firstExonStart_0base,
+                firstExonEnd,
+                secondExonStart_0base,
+                secondExonEnd,
+                upstreamES,
+                upstreamEE,
+                downstreamES,
+                downstreamEE,
+                ID1,
+                IJC_SAMPLE_1,
+                SJC_SAMPLE_1,
+                IJC_SAMPLE_2,
+                SJC_SAMPLE_2,
+                IncFormLen,
+                SkipFormLen,
+                PValue,
+                FDR,
+                IncLevel1,
+                IncLevel2,
+                IncLevelDifference,
+            ) = parts
 
             if strand == "+":
                 upstream = bt.create_interval_from_list(
